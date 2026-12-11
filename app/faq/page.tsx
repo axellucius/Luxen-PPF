@@ -4,6 +4,7 @@ import PageHero from "@/components/PageHero";
 import Footer from "@/components/Footer";
 import BookCta from "@/components/BookCta";
 import Container from "@/components/ui/Container";
+import ArticleBrowser from "@/components/faq/ArticleBrowser";
 import FaqCommunity from "@/components/faq/FaqCommunity";
 import { FAQS } from "@/lib/faq";
 import { IMAGES } from "@/lib/images";
@@ -11,7 +12,7 @@ import { getI18n } from "@/lib/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
-  return { title: "FAQ — LUXEN", description: t("faqp.sub") };
+  return { title: "FAQ — LUXEN", description: t("blog.intro") };
 }
 
 export default async function FaqPage() {
@@ -34,14 +35,20 @@ export default async function FaqPage() {
         <PageHero
           image={IMAGES.servicesHero}
           eyebrow={t("faq.eyebrow")}
-          title={t("faqp.title")}
-          subtitle={t("faqp.sub")}
+          title={t("blog.title")}
+          subtitle={t("blog.intro")}
           breadcrumbs={[{ label: t("crumb.home"), href: "/" }, { label: "FAQ" }]}
         />
 
-        <section className="bg-ink py-24 sm:py-32">
+        <section className="bg-ink py-20 sm:py-28">
           <Container>
-            <h2 className="font-display text-3xl text-silver-50">{t("faqp.official")}</h2>
+            <ArticleBrowser />
+          </Container>
+        </section>
+
+        <section className="bg-surface py-20 sm:py-28">
+          <Container>
+            <h2 className="font-display text-3xl text-silver-50">{t("blog.quick")}</h2>
             <div className="mt-8 border-b border-line">
               {FAQS.map((f) => (
                 <details key={f.q.en} className="group border-t border-line">
@@ -56,7 +63,7 @@ export default async function FaqPage() {
           </Container>
         </section>
 
-        <section className="bg-surface py-24 sm:py-32">
+        <section id="tanya" className="scroll-mt-24 bg-ink py-20 sm:py-28">
           <Container>
             <FaqCommunity />
           </Container>

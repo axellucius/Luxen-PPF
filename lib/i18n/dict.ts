@@ -1,4 +1,6 @@
+
 const en = {
+  
   "nav.services": "Services",
   "nav.tiers": "PPF Tiers",
   "nav.installations": "Installations",
@@ -179,7 +181,7 @@ const en = {
   "ppf.mEyebrow": "Find your fit",
   "ppf.mHeading": "Which thickness suits you?",
   "ppf.mQ": "How do you mainly use your car?",
-  "ppf.u1": "Daily city driving",
+  "ppf.u1": "Daily driving, city & highway",
   "ppf.u2": "Frequent highway & long trips",
   "ppf.u3": "A new or high-value vehicle",
   "ppf.u4": "I want maximum protection",
@@ -208,6 +210,27 @@ const en = {
   "nf.p": "The page you're looking for isn't available or has been moved.",
   "nf.home": "Back to Home",
   "lang.label": "Language",
+
+  "blog.title": "Questions, Answered.",
+  "blog.intro": "Practical guides on paint protection, window film and wrapping, written by the LUXEN team.",
+  "blog.search": "Search articles",
+  "blog.all": "All",
+  "blog.cat.ppf": "Paint Protection",
+  "blog.cat.window": "Window Film",
+  "blog.cat.wrap": "Wrapping",
+  "blog.cat.care": "Care",
+  "blog.cat.service": "Home Service",
+  "blog.featured": "Featured",
+  "blog.read": "Read article →",
+  "blog.min": "{n} min read",
+  "blog.none": "No articles match your search.",
+  "blog.back": "← All articles",
+  "blog.related": "Keep reading",
+  "blog.cta": "Still have a question?",
+  "blog.ctaP": "Chat with our team on WhatsApp, or send your question on the FAQ page and we'll answer it.",
+  "blog.ask": "Ask a question",
+  "blog.quick": "Quick answers",
+  "blog.disclaimer": "General guidance only. Always follow the care instructions our technicians give you.",
 } as const;
 
 export type MsgKey = keyof typeof en;
@@ -394,7 +417,7 @@ const id: Messages = {
   "ppf.mEyebrow": "Temukan yang pas",
   "ppf.mHeading": "Ketebalan mana yang cocok untuk Anda?",
   "ppf.mQ": "Untuk apa mobil Anda paling sering dipakai?",
-  "ppf.u1": "Harian dalam kota",
+  "ppf.u1": "Harian, dalam kota & tol",  
   "ppf.u2": "Sering lewat tol & luar kota",
   "ppf.u3": "Mobil baru atau bernilai tinggi",
   "ppf.u4": "Saya ingin proteksi maksimal",
@@ -423,6 +446,27 @@ const id: Messages = {
   "nf.p": "Halaman yang Anda cari tidak tersedia atau sudah dipindahkan.",
   "nf.home": "Kembali ke Beranda",
   "lang.label": "Bahasa",
+
+    "blog.title": "Pertanyaan, Terjawab.",
+  "blog.intro": "Panduan praktis seputar paint protection, kaca film, dan wrapping, ditulis oleh tim LUXEN.",
+  "blog.search": "Cari artikel",
+  "blog.all": "Semua",
+  "blog.cat.ppf": "Paint Protection",
+  "blog.cat.window": "Kaca Film",
+  "blog.cat.wrap": "Wrapping",
+  "blog.cat.care": "Perawatan",
+  "blog.cat.service": "Home Service",
+  "blog.featured": "Pilihan",
+  "blog.read": "Baca artikel →",
+  "blog.min": "{n} menit baca",
+  "blog.none": "Tidak ada artikel yang cocok dengan pencarian Anda.",
+  "blog.back": "← Semua artikel",
+  "blog.related": "Baca juga",
+  "blog.cta": "Masih ada pertanyaan?",
+  "blog.ctaP": "Chat tim kami di WhatsApp, atau kirim pertanyaan Anda di halaman FAQ dan kami akan menjawabnya.",
+  "blog.ask": "Ajukan pertanyaan",
+  "blog.quick": "Jawaban singkat",
+  "blog.disclaimer": "Hanya panduan umum. Selalu ikuti instruksi perawatan dari teknisi kami.",
 };
 
 export const DICT = { en: en as Messages, id } as const;

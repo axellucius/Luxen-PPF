@@ -8,13 +8,45 @@ import type { InstallItem } from "@/lib/installations";
 
 type Props = { items: InstallItem[]; variant: "carousel" | "grid" };
 
-const thumb = (i: InstallItem) => (i.type === "video" ? i.poster : i.src);
-const serviceName = (slug: string) => SERVICES.find((s) => s.slug === slug)?.shortTitle ?? "";
+const serviceName = (slug?: string) => SERVICES.find((s) => s.slug === slug)?.shortTitle ?? "";
 
 const chip = (active: boolean) =>
   `min-h-11 rounded-full border px-5 text-xs uppercase tracking-[0.18em] transition-colors duration-300 ${
     active ? "border-silver-100 bg-silver-100 text-ink" : "border-line text-white/70 hover:border-silver-300 hover:text-white"
   }`;
+
+/** Thumbnail: photo, video poster, or (no poster) the first frame of the video itself */
+function Thumb({ item, label }: { item: InstallItem; label: string }) {
+  const [failed, setFailed] = useState(false);
+  const sizes = "(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 68vw";
+  const cls = "object-cover object-center transition-transform duration-[1200ms] ease-luxe group-hover:scale-105";
+
+  if (item.type === "photo") {
+    return <ImageOrPlaceholder src={item.src} alt="" fill sizes={sizes} className={cls} label={label} />;
+  }
+  if (item.poster) {
+    return <ImageOrPlaceholder src={item.poster} alt="" fill sizes={sizes} className={cls} label={label} />;
+  }
+  if (failed) {
+    return (
+      <div className="flex h-full w-full items-center justify-center bg-surface text-[10px] uppercase tracking-wide text-white/30">
+        {label}
+      </div>
+    );
+  }
+  return (
+    <video
+      src={`${item.src}#t=0.1`}
+      muted
+      playsInline
+      preload="metadata"
+      aria-hidden="true"
+      tabIndex={-1}
+      onError={() => setFailed(true)}
+      className={`absolute inset-0 h-full w-full ${cls}`}
+    />
+  );
+}
 
 export default function InstallationShowcase({ items, variant }: Props) {
   const { t, lang } = useI18n();
@@ -31,7 +63,10 @@ export default function InstallationShowcase({ items, variant }: Props) {
     [items, type, service]
   );
 
-  const serviceSlugs = useMemo(() => [...new Set(items.map((i) => i.service))], [items]);
+  const serviceSlugs = useMemo(
+    () => [...new Set(items.map((i) => i.service).filter((s): s is NonNullable<typeof s> => Boolean(s)))],
+    [items]
+  );
   const carousel = variant === "carousel";
   const step = (d: number) => setOpen((o) => (o === null ? 0 : (o + d + list.length) % list.length));
 
@@ -65,7 +100,7 @@ export default function InstallationShowcase({ items, variant }: Props) {
         )}
       </div>
 
-      {!carousel && serviceSlugs.length > 1 && (
+      {!carousel && serviceSlugs.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-2">
           {["all", ...serviceSlugs].map((s) => (
             <button key={s} type="button" aria-pressed={service === s} onClick={() => setService(s)} className={chip(service === s)}>
@@ -88,6 +123,7 @@ export default function InstallationShowcase({ items, variant }: Props) {
         >
           {list.map((item, idx) => {
             const title = item.title[lang];
+            const svc = serviceName(item.service);
             return (
               <button
                 key={item.id}
@@ -98,14 +134,7 @@ export default function InstallationShowcase({ items, variant }: Props) {
                   carousel ? "w-[68%] shrink-0 snap-start sm:w-[38%] lg:w-[24%]" : "w-full"
                 }`}
               >
-                <ImageOrPlaceholder
-                  src={thumb(item)}
-                  alt=""
-                  fill
-                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 68vw"
-                  className="object-cover object-center transition-transform duration-[1200ms] ease-luxe group-hover:scale-105"
-                  label={item.type === "video" ? t("show.play") : t("show.photo")}
-                />
+                <Thumb item={item} label={item.type === "video" ? t("show.play") : t("show.photo")} />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
 
                 {item.type === "video" && (
@@ -115,9 +144,9 @@ export default function InstallationShowcase({ items, variant }: Props) {
                 )}
 
                 <span className="absolute inset-x-0 bottom-0 p-4">
-                  <span className="eyebrow block">{serviceName(item.service)}</span>
+                  {svc && <span className="eyebrow block">{svc}</span>}
                   <span className="mt-1 block font-display text-lg leading-tight text-silver-50 sm:text-xl">{title}</span>
-                  <span className="mt-0.5 block text-xs text-white/60">{item.vehicle}</span>
+                  {item.vehicle && <span className="mt-0.5 block text-xs text-white/60">{item.vehicle}</span>}
                 </span>
               </button>
             );
@@ -170,6 +199,7 @@ function Viewer({
   }, [onClose, onStep]);
 
   const round = "flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:border-silver-200";
+  const caption = [item.title[lang], item.vehicle].filter(Boolean).join(" · ");
 
   return (
     <div
@@ -203,7 +233,7 @@ function Viewer({
       >
         {item.type === "video" ? (
           failed === item.id ? (
-            <ImageOrPlaceholder src={item.poster} alt="" fill sizes="90vw" className="object-contain" label={t("show.play")} />
+            <div className="flex h-full w-full items-center justify-center text-xs uppercase tracking-wide text-white/40">{t("show.play")}</div>
           ) : (
             <video
               key={item.id}
@@ -223,7 +253,7 @@ function Viewer({
       </div>
 
       <p className="text-center text-xs text-white/70" onClick={(e) => e.stopPropagation()}>
-        <span className="text-silver-100">{item.title[lang]}</span> · {item.vehicle} · {index + 1} / {items.length}
+        <span className="text-silver-100">{caption}</span> · {index + 1} / {items.length}
       </p>
     </div>
   );

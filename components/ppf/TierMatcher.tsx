@@ -8,8 +8,7 @@ import { getTierBySlug } from "@/lib/tiers";
 
 // TODO: owner should confirm these recommendations.
 const OPTIONS: { key: MsgKey; slug: string }[] = [
-  { key: "ppf.u1", slug: "6-5-mil" },
-  { key: "ppf.u2", slug: "7-5-mil" },
+  { key: "ppf.u1", slug: "7-5-mil" },
   { key: "ppf.u3", slug: "8-5-mil" },
   { key: "ppf.u4", slug: "10-mil" },
 ];

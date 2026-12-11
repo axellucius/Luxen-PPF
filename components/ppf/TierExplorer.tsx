@@ -28,7 +28,7 @@ export default function TierExplorer() {
 
   return (
     <div>
-      <div role="tablist" aria-label={t("ppf.tabs")} onKeyDown={onKeyDown} className="grid grid-cols-4 border-b border-line">
+      <div role="tablist" aria-label={t("ppf.tabs")} onKeyDown={onKeyDown} className="grid border-b border-line" style={{ gridTemplateColumns: `repeat(${TIERS.length}, minmax(0, 1fr))` }}>
         {TIERS.map((x, idx) => (
           <button
             key={x.slug}

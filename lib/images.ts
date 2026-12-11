@@ -1,11 +1,15 @@
-// All remote images live here. To swap a photo, change the URL in this file only.
-// TODO: these are STOCK photos (Unsplash). Replace with real LUXEN work before launch.
+// All site images live here. Change a path/URL in this file only.
 
-const u = (id: string, w = 1400) =>
+const stock = (id: string, w = 1400) =>
   `https://images.unsplash.com/${id}?q=80&w=${w}&auto=format&fit=crop`;
+const site = (file: string) => `/images/site/${file}`;
 
-// First three IDs already existed in the repo; the rest are unverified.
-// If one 404s, ImageOrPlaceholder shows a placeholder automatically.
+// TODO: Wrapping PET photo. Pick a photo of a wrapped car (or a wrap being installed):
+// 1) open https://unsplash.com/s/photos/car-wrap
+// 2) right-click a photo -> "Copy image address"
+// 3) paste it between the quotes below
+const WRAPPING_PET = ""; // e.g. "https://images.unsplash.com/photo-....?q=80&w=1400&auto=format&fit=crop"
+
 const ID = {
   gloss: "photo-1619431856706-ca2cc58258f6",
   droplet: "photo-1770750869246-3912b5685709",
@@ -18,15 +22,18 @@ const ID = {
 };
 
 export const IMAGES = {
-  hero: u(ID.gloss, 2200),
-  servicesHero: u(ID.droplet, 2000),
-  homeService: u(ID.coupe, 1400),
-  cta: u(ID.sport, 2000),
-  results: u(ID.super, 1800),
-  tiers: [u(ID.hatch), u(ID.muscle), u(ID.sport), u(ID.super)],
-  ppf: u(ID.gloss),
-  windowFilm: u(ID.droplet),
-  wrappingPet: u(ID.wheel),
-  ppfColor: u(ID.sport),
-  gallery: [u(ID.gloss, 1200), u(ID.wheel, 1200), u(ID.droplet, 1200)],
+  // Your own photos (put by `npm run media` into public/images/site/)
+  hero: site("car-01.png"),
+  ppf: site("car-02.png"),
+  results: site("car-02.png"),
+  windowFilm: site("window-car-film.jpeg"),
+  ppfColor: site("ppf-color.png"),
+
+  // Still stock photos (replace whenever you have better ones)
+  wrappingPet: WRAPPING_PET || stock(ID.wheel),
+  servicesHero: stock(ID.droplet, 2000),
+  homeService: stock(ID.coupe),
+  cta: stock(ID.sport, 2000),
+  tiers: [stock(ID.hatch), stock(ID.muscle), stock(ID.sport), stock(ID.super)],
+  gallery: [stock(ID.gloss, 1200), stock(ID.wheel, 1200), stock(ID.droplet, 1200)],
 } as const;

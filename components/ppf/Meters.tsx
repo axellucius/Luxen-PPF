@@ -2,8 +2,8 @@ import { MAX_MIL, TIERS } from "@/lib/tiers";
 
 export function LevelMeter({ level, label }: { level: number; label: string }) {
   return (
-    <div role="img" aria-label={`${label}: ${level}/4`} className="flex gap-1.5">
-      {[1, 2, 3, 4].map((n) => (
+    <div role="img" aria-label={`${label}: ${level}/3`} className="flex gap-1.5">
+      {[1, 2, 3].map((n) => (
         <span key={n} className={`h-1 flex-1 transition-colors duration-500 ${n <= level ? "bg-silver-100" : "bg-white/10"}`} />
       ))}
     </div>

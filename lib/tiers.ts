@@ -6,8 +6,8 @@ export type Tier = {
   mil: number;
   label: string;
   name: L;
-  /** 1-4, relative protection derived from thickness */
-  level: 1 | 2 | 3 | 4;
+  /** 1-3, relative protection derived from thickness */
+  level: 1 | 2 | 3;
   image: string;
   desc: L;
   long: LL;
@@ -22,40 +22,12 @@ export const toMm = (mil: number) => (mil * 0.0254).toFixed(2);
 // TODO: owner must confirm every product claim (Estane, Instant Self-Healing, materials).
 export const TIERS: Tier[] = [
   {
-    slug: "6-5-mil",
-    mil: 6.5,
-    label: "6.5 Mil",
-    name: { en: "Essential", id: "Esensial" },
-    level: 1,
-    image: IMAGES.tiers[0],
-    desc: {
-      en: "The essential choice: quality TPU for everyday protection against light scratches and weather exposure.",
-      id: "Pilihan esensial dengan material TPU berkualitas untuk perlindungan harian kendaraan Anda dari goresan ringan dan paparan cuaca.",
-    },
-    long: {
-      en: [
-        "Our entry tier protects the original paint from the small things that wear it down day after day: light scratches, road dust and everyday weather.",
-        "A sensible fit for vehicles that mostly stay in the city, giving a clean, glossy finish while keeping the investment accessible.",
-      ],
-      id: [
-        "Tier awal kami melindungi cat orisinal dari hal-hal kecil yang menggerusnya setiap hari: goresan ringan, debu jalanan, dan cuaca harian.",
-        "Cocok untuk kendaraan yang lebih banyak dipakai di dalam kota, dengan hasil akhir bersih dan mengkilap serta investasi yang tetap terjangkau.",
-      ],
-    },
-    bestFor: { en: "Daily city driving", id: "Berkendara harian dalam kota" },
-    highlights: {
-      en: ["Guards against light scratches", "Shields from everyday weather", "Clear, glossy finish"],
-      id: ["Melindungi dari goresan ringan", "Menahan cuaca harian", "Hasil jernih dan mengkilap"],
-    },
-    material: { en: "TPU Aliphatic", id: "TPU Aliphatic" },
-  },
-  {
     slug: "7-5-mil",
     mil: 7.5,
     label: "7.5 Mil",
-    name: { en: "Advanced", id: "Lanjutan" },
-    level: 2,
-    image: IMAGES.tiers[1],
+    name: { en: "Essential", id: "Esensial" },
+    level: 1,
+    image: IMAGES.tiers[0],
     desc: {
       en: "Advanced protection with extra thickness to absorb road impacts and keep your car's shine for longer.",
       id: "Perlindungan tingkat lanjut dengan ketebalan ekstra untuk meredam benturan jalanan dan menjaga kilau mobil lebih lama.",
@@ -63,17 +35,17 @@ export const TIERS: Tier[] = [
     long: {
       en: [
         "Extra thickness absorbs more of the knocks that city and highway driving deliver, such as small stones and road debris.",
-        "It keeps your car's gloss looking fresh for longer, a balanced step up for owners who want stronger protection.",
+        "It keeps your car's gloss looking fresh for longer, a balanced choice for owners who want strong everyday protection.",
       ],
       id: [
         "Ketebalan ekstra meredam lebih banyak benturan dari berkendara di kota maupun tol, seperti batu kecil dan serpihan jalan.",
-        "Menjaga kilau mobil tetap segar lebih lama, peningkatan yang seimbang bagi pemilik yang menginginkan proteksi lebih kuat.",
+        "Menjaga kilau mobil tetap segar lebih lama, pilihan seimbang bagi pemilik yang menginginkan proteksi harian yang kuat.",
       ],
     },
-    bestFor: { en: "Frequent highway & long trips", id: "Sering lewat tol & luar kota" },
+    bestFor: { en: "Daily driving, city & highway", id: "Harian, dalam kota & tol" },
     highlights: {
-      en: ["Extra cushioning against road impacts", "Keeps gloss fresh for longer", "Balanced step up in protection"],
-      id: ["Peredam ekstra terhadap benturan jalan", "Kilau terjaga lebih lama", "Peningkatan proteksi yang seimbang"],
+      en: ["Extra cushioning against road impacts", "Keeps gloss fresh for longer", "Balanced, everyday protection"],
+      id: ["Peredam ekstra terhadap benturan jalan", "Kilau terjaga lebih lama", "Proteksi harian yang seimbang"],
     },
     material: { en: "TPU Aliphatic", id: "TPU Aliphatic" },
   },
@@ -82,8 +54,8 @@ export const TIERS: Tier[] = [
     mil: 8.5,
     label: "8.5 Mil",
     name: { en: "Premium", id: "Premium" },
-    level: 3,
-    image: IMAGES.tiers[2],
+    level: 2,
+    image: IMAGES.tiers[1],
     desc: {
       en: "Premium Estane material with Instant Self-Healing technology for maximum durability without compromise.",
       id: "Menggunakan material premium Estane dengan teknologi Instant Self-Healing untuk ketahanan maksimal tanpa kompromi.",
@@ -110,8 +82,8 @@ export const TIERS: Tier[] = [
     mil: 10,
     label: "10 Mil",
     name: { en: "Ultimate", id: "Puncak" },
-    level: 4,
-    image: IMAGES.tiers[3],
+    level: 3,
+    image: IMAGES.tiers[2],
     desc: {
       en: "LUXEN's highest and strongest variant: absolute protection with maximum clarity and long-term durability.",
       id: "Varian tertinggi dan terkuat dari LUXEN, memberikan proteksi tingkat mutlak dengan kejernihan maksimal dan daya tahan jangka panjang.",

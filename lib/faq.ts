@@ -10,7 +10,7 @@ export const FAQS: { q: L; a: L }[] = [
     },
   },
   {
-    q: { en: "What's the difference between 6.5, 7.5, 8.5 and 10 Mil?", id: "Apa bedanya ketebalan 6.5, 7.5, 8.5, dan 10 Mil?" },
+    q: { en: "What's the difference between 7.5, 8.5 and 10 Mil?", id: "Apa bedanya ketebalan 7.5, 8.5, dan 10 Mil?" },
     a: {
       en: "The thicker the film, the better it absorbs impacts. Explore each tier on the PPF page, or message us on WhatsApp to choose what fits your driving.",
       id: "Semakin tebal film, semakin besar kemampuannya meredam benturan. Jelajahi tiap tier di halaman PPF, atau tanyakan via WhatsApp untuk memilih yang paling sesuai.",
