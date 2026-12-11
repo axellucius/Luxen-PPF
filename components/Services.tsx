@@ -7,6 +7,7 @@ import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
 import { useI18n } from "@/lib/i18n/client";
 import { SERVICES } from "@/lib/services-data";
+import { IMAGES } from "@/lib/images";
 
 export default function Services() {
   const { t, lang } = useI18n();
@@ -33,7 +34,7 @@ export default function Services() {
                   <span className="font-display text-xl text-silver-500 transition-colors group-hover:text-silver-200">0{i + 1}</span>
                   <span className="flex items-center gap-4">
                     <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-sm lg:hidden">
-                      <ImageOrPlaceholder src={s.cardImage} alt="" fill sizes="64px" className="object-cover" label="" />
+                      <ImageOrPlaceholder src={IMAGES.hero} alt="" fill priority sizes="100vw" className="object-cover object-center opacity-55" label=""/>
                     </span>
                     <span>
                       <span className="block font-display text-2xl text-silver-100 transition-transform duration-500 ease-luxe group-hover:translate-x-2 sm:text-4xl">{s.title}</span>

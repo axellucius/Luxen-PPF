@@ -22,18 +22,20 @@ const ID = {
 };
 
 export const IMAGES = {
-  // Your own photos (put by `npm run media` into public/images/site/)
-  hero: site("car-01.png"),
-  ppf: site("car-02.png"),
-  results: site("car-02.png"),
+  hero: site("car-01.jpeg"),
+  ppf: stock("photo-1583121274602-3e2820c69888"),
+  results: site("window-car-film.jpeg"),
   windowFilm: site("window-car-film.jpeg"),
-  ppfColor: site("ppf-color.png"),
+  ppfColor: stock("photo-1770687506129-e1b0d0e2446e", 2000),
 
-  // Still stock photos (replace whenever you have better ones)
-  wrappingPet: WRAPPING_PET || stock(ID.wheel),
-  servicesHero: stock(ID.droplet, 2000),
-  homeService: stock(ID.coupe),
+  wrappingPet: stock("photo-1770750869246-3912b5685709", 2400),
+  servicesHero: stock("photo-1770750869246-3912b5685709", 2000),
+  homeService: "/installations/photos/photo-01.jpeg",
   cta: stock(ID.sport, 2000),
   tiers: [stock(ID.hatch), stock(ID.muscle), stock(ID.sport), stock(ID.super)],
-  gallery: [stock(ID.gloss, 1200), stock(ID.wheel, 1200), stock(ID.droplet, 1200)],
+  gallery: [
+    stock(ID.gloss, 1200),
+    stock(ID.wheel, 1200),
+    stock(ID.droplet, 1200),
+  ],
 } as const;
