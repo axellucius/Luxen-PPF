@@ -62,4 +62,8 @@ export default async function RootLayout({
       </body>
     </html>
   );
+<<<<<<< HEAD
 }
+=======
+}   
+>>>>>>> 34111d8 (feat: add videos and photos)
